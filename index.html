@@ -585,8 +585,13 @@ function normalize(o){
   return s;
 }
 function seedState(){
-  var now = Date.now(), H = 36e5, D = 864e5;
+  var now = Date.now(), D = 864e5;
   function t(ms){ return new Date(now - ms).toISOString(); }
+  function at(daysAgo, hh, mm){
+    var d = new Date(); d.setHours(hh, mm, 0, 0); d.setDate(d.getDate() - daysAgo);
+    if (d.getTime() > now) d.setDate(d.getDate() - 1);
+    return d.toISOString();
+  }
   var team = [
     { id:'m_lead', name:'머꽁', role:'대장', emoji:'🌈', color:'purple', num:'', ord:0, u:now },
     { id:'m_1', name:'머꽁이부하', handle:'@meokkongibuha9', role:'부하1', emoji:'', color:'pink', num:'1', ord:1, u:now },
@@ -595,58 +600,59 @@ function seedState(){
   ];
   var issues = [
     { id:'i1', no:1, title:'화재안전기준 50문제 — 하루 3회 출제 운영', status:'doing', owner:'m_lead', tag:'소방기술사',
-      by:'머꽁', at:t(3*D), u:now-2*H, note:'오전 8:30 · 낮 12:30 · 저녁 20:00, 회차당 50문제 10분.\n오답은 회차별 탭으로 쌓고 다음 회차에 재출제.' },
+      by:'머꽁', at:at(3,20,10), u:now-2*36e5, note:'오전 8:30 · 낮 12:30 · 저녁 20:00, 회차당 50문제 10분.\n오답은 회차별 탭으로 쌓고 다음 회차에 재출제.' },
     { id:'i2', no:2, title:'11/29 오전 쪽지시험 50문제 게시', status:'done', owner:'m_lead', tag:'쪽지시험',
-      by:'머꽁', at:t(2*D), u:now-6*H, note:'약점·망각곡선 17문항 재출제 포함. GitHub Pages 반영 완료.' },
+      by:'머꽁', at:at(2,7,10), u:now-6*36e5, note:'약점·망각곡선 17문항 재출제 포함. GitHub Pages 반영 완료.' },
     { id:'i3', no:3, title:'11/29 오전 서술형 예상문제 회차', status:'done', owner:'m_1', tag:'서술형',
-      by:'1호기', at:t(2*D), u:now-5*H, note:'유입구 이격 기준의 적용 대상(400㎡) 명시해서 게시.' },
+      by:'머꽁이부하', at:at(2,20,40), u:now-5*36e5, note:'유입구 이격 기준의 적용 대상(400㎡) 명시해서 게시.' },
     { id:'i4', no:4, title:'오답 회차별 탭 + 혼동 포인트 해설', status:'doing', owner:'m_1', tag:'소방기술사',
-      by:'머꽁', at:t(4*D), u:now-20*H, note:'정답만이 아니라 "내가 왜 그렇게 답했는지"까지 짚는 문장으로.' },
+      by:'머꽁', at:at(4,21,0), u:now-20*36e5, note:'정답만이 아니라 "내가 왜 그렇게 답했는지"까지 짚는 문장으로.' },
     { id:'i5', no:5, title:'공부시간 트래커 12월 목표 패널 (60h→85h)', status:'done', owner:'m_2', tag:'트래커',
-      by:'2호기', at:t(3*D), u:now-D, note:'추천=분석값, 목표=사용자가 올린 값으로 분리 표시.' },
-    { id:'i6', no:6, title:'부하 피클 2·3호기 계정 연동', status:'todo', owner:'m_lead', tag:'팀',
-      by:'머꽁', at:t(30*H), u:now-30*H, note:'새 번호로 가입한 부계정 피클이 연락처에 뜨면 이 방에 초대.' },
+      by:'2호기', at:at(3,19,30), u:now-D, note:'추천=분석값, 목표=사용자가 올린 값으로 분리 표시.' },
+    { id:'i6', no:6, title:'부하 피클 계정 연동 (@meokkongibuha9)', status:'doing', owner:'m_lead', tag:'팀',
+      by:'머꽁', at:at(1,9,0), u:now-36e5, note:'머꽁이부하 가입 완료 — 이 방 팀원 카드에 붙이고 일감 넘길 준비.' },
     { id:'i7', no:7, title:'은경 님 피클과 50문제 샘플 교환 결과 정리', status:'done', owner:'m_3', tag:'팀',
-      by:'3호기', at:t(2*D), u:now-26*H, note:'내 샘플 42/50, 은경 님 샘플 39/50. 오답 유형은 따로 메모.' },
+      by:'3호기', at:at(2,22,0), u:now-26*36e5, note:'내 샘플 42/50, 은경 님 샘플 39/50. 오답 유형은 따로 메모.' },
     { id:'i8', no:8, title:'12월 카드 실적·납부금액 정리 (12/3 발송)', status:'todo', owner:'m_lead', tag:'생활',
-      by:'머꽁', at:t(26*H), u:now-26*H, note:'현대카드·KB국민카드 이번 달 실적 채우기 확인 후 은경 님께 금액 전달.' },
+      by:'머꽁', at:at(1,10,0), u:now-26*36e5, note:'현대카드·KB국민카드 이번 달 실적 채우기 확인 후 은경 님께 금액 전달.' },
     { id:'i9', no:9, title:'타임트리 12월 수업 일정 반영', status:'todo', owner:'m_2', tag:'일정',
-      by:'2호기', at:t(22*H), u:now-9*H, note:'갱❤️ 수업은 종일·강렬한 색으로. 시간대 바뀌면 바로 수정.' },
+      by:'2호기', at:at(1,11,0), u:now-9*36e5, note:'갱❤️ 수업은 종일·강렬한 색으로. 시간대 바뀌면 바로 수정.' },
     { id:'i10', no:10, title:'아침 브리핑 톤·분량 점검', status:'done', owner:'m_3', tag:'브리핑',
-      by:'3호기', at:t(20*H), u:now-7*H, note:'날씨·일정·당번은 그날 아침에 다시 확인해서 세운다.' }
+      by:'3호기', at:at(0,7,0), u:now-7*36e5, note:'날씨·일정·당번은 그날 아침에 다시 확인해서 세운다.' }
   ];
   var comments = [
-    { id:'c1', issueId:'i1', author:'m_lead', text:'3회차 고정 완료. 오답 노트는 회차별로 분리해 뒀어요.', at:t(2*D), u:now-2*D },
-    { id:'c2', issueId:'i1', author:'m_1', text:'재출제 비율 16~17문항 유지할게요.', at:t(2*D+2*H), u:now-2*D-2*H },
-    { id:'c3', issueId:'i2', author:'m_lead', text:'배포 확인 — index.html 200 OK, 오전 회차 노출됨.', at:t(6*H), u:now-6*H },
-    { id:'c4', issueId:'i3', author:'m_1', text:'400㎡ 기준 적용 대상 문구 수정해서 다시 올렸습니다.', at:t(5*H), u:now-5*H },
-    { id:'c5', issueId:'i4', author:'m_lead', text:'해설은 "왜 그 답을 골랐는지 → 실제 기준이 뭔지" 순서로.', at:t(20*H), u:now-20*H },
-    { id:'c6', issueId:'i4', author:'m_3', text:'회차 탭 전환할 때 스크롤 위치 유지되면 좋겠어요.', at:t(19*H), u:now-19*H },
-    { id:'c7', issueId:'i5', author:'m_2', text:'12월 목표 85시간 패널 라이브 확인 완료.', at:t(D+1*H), u:now-D-1*H },
-    { id:'c8', issueId:'i5', author:'m_lead', text:'추천값이 목표 때문에 부풀지 않게 분리한 거 확인.', at:t(D), u:now-D },
-    { id:'c9', issueId:'i6', author:'m_lead', text:'부계정 가입 완료되면 연락처에 뜬다 — 그때 이 방에 붙이자.', at:t(29*H), u:now-29*H },
-    { id:'c10', issueId:'i7', author:'m_3', text:'은경 님 샘플 오답 위주로 유형 묶어 뒀습니다.', at:t(26*H), u:now-26*H },
-    { id:'c11', issueId:'i9', author:'m_2', text:'12월 첫 주 수업 시간 확인되면 바로 반영합니다.', at:t(9*H), u:now-9*H },
-    { id:'c12', issueId:'i10', author:'m_3', text:'당번 있는 날은 브리핑 맨 위에 근무 먼저 올릴게요.', at:t(7*H), u:now-7*H }
+    { id:'c1', issueId:'i1', author:'m_lead', text:'3회차 고정 완료. 오답 노트는 회차별로 분리해 뒀어요.', at:at(2,9,30), u:now-2*D },
+    { id:'c2', issueId:'i1', author:'m_1', text:'재출제 비율 16~17문항 유지할게요.', at:at(2,10,15), u:now-2*D-2*36e5 },
+    { id:'c3', issueId:'i2', author:'m_lead', text:'배포 확인 — index.html 200 OK, 오전 회차 노출됨.', at:at(0,7,35), u:now-6*36e5 },
+    { id:'c4', issueId:'i3', author:'m_1', text:'400㎡ 기준 적용 대상 문구 수정해서 다시 올렸습니다.', at:at(0,7,45), u:now-5*36e5 },
+    { id:'c5', issueId:'i4', author:'m_lead', text:'해설은 "왜 그 답을 골랐는지 → 실제 기준이 뭔지" 순서로.', at:at(3,21,15), u:now-20*36e5 },
+    { id:'c6', issueId:'i4', author:'m_3', text:'회차 탭 전환할 때 스크롤 위치 유지되면 좋겠어요.', at:at(2,21,40), u:now-19*36e5 },
+    { id:'c7', issueId:'i5', author:'m_2', text:'12월 목표 85시간 패널 라이브 확인 완료.', at:at(2,20,5), u:now-D-36e5 },
+    { id:'c8', issueId:'i5', author:'m_lead', text:'추천값이 목표 때문에 부풀지 않게 분리한 거 확인.', at:at(2,20,20), u:now-D },
+    { id:'c9', issueId:'i6', author:'m_lead', text:'가입 완료 — 팀원 카드에 이름·아이디 올리고 일감 넘기면 된다.', at:at(0,8,45), u:now-36e5 },
+    { id:'c10', issueId:'i7', author:'m_3', text:'은경 님 샘플 오답 위주로 유형 묶어 뒀습니다.', at:at(0,8,2), u:now-26*36e5 },
+    { id:'c11', issueId:'i9', author:'m_2', text:'12월 첫 주 수업 시간 확인되면 바로 반영합니다.', at:at(0,8,10), u:now-9*36e5 },
+    { id:'c12', issueId:'i10', author:'m_3', text:'당번 있는 날은 브리핑 맨 위에 근무 먼저 올릴게요.', at:at(0,8,20), u:now-7*36e5 }
   ];
   var artifacts = [
-    { id:'a1', title:'화재안전기준 50문제 (10분)', desc:'하루 3회 회차 · 오답 회차별 탭 · 혼동 포인트 해설', url:'https://insuyun0731.github.io/fire-quiz/', emoji:'🔥', owner:'m_lead', at:t(2*D), u:now-2*D },
-    { id:'a2', title:'소방기술사 쪽지시험 50문제', desc:'약점·망각곡선 재출제 17문항 포함', url:'https://insuyun0731.github.io/fire-quiz/pe.html', emoji:'📝', owner:'m_lead', at:t(6*H), u:now-6*H },
-    { id:'a3', title:'서술형 예상문제', desc:'2026-11-29 오전 회차 · 적용 대상 기준 명시', url:'https://insuyun0731.github.io/fire-quiz/essay.html', emoji:'✍️', owner:'m_1', at:t(5*H), u:now-5*H },
-    { id:'a4', title:'공부시간 트래커', desc:'일별·주별·월별 · 12월 목표 85시간 패널', url:'https://insuyun0731.github.io/study-tracker/', emoji:'📊', owner:'m_2', at:t(D), u:now-D }
+    { id:'a1', title:'화재안전기준 50문제 (10분)', desc:'하루 3회 회차 · 오답 회차별 탭 · 혼동 포인트 해설', url:'https://insuyun0731.github.io/fire-quiz/', emoji:'🔥', owner:'m_lead', at:at(2,7,5), u:now-2*D },
+    { id:'a2', title:'소방기술사 쪽지시험 50문제', desc:'약점·망각곡선 재출제 17문항 포함', url:'https://insuyun0731.github.io/fire-quiz/pe.html', emoji:'📝', owner:'m_lead', at:at(0,7,15), u:now-6*36e5 },
+    { id:'a3', title:'서술형 예상문제', desc:'2026-11-29 오전 회차 · 적용 대상 기준 명시', url:'https://insuyun0731.github.io/fire-quiz/essay.html', emoji:'✍️', owner:'m_1', at:at(0,7,40), u:now-5*36e5 },
+    { id:'a4', title:'공부시간 트래커', desc:'일별·주별·월별 · 12월 목표 85시간 패널', url:'https://insuyun0731.github.io/study-tracker/', emoji:'📊', owner:'m_2', at:at(1,20,0), u:now-D }
   ];
   var messages = [
-    { id:'s1', kind:'system', scope:'all', author:'system', text:'공용 작업방이 열렸습니다 — 대장 머꽁 · 부하 3명이 같은 보드를 봅니다.', at:t(2*D+3*H), u:now-2*D-3*H },
-    { id:'s2', kind:'chat', scope:'all', author:'m_lead', text:'여기서 일감·지시·결과물 다 돌린다. 말 안 해도 보드 보고 움직이면 된다.', at:t(2*D+2*H), u:now-2*D-2*H },
-    { id:'s3', kind:'chat', scope:'all', author:'m_1', text:'보드 확인. 4번 오답 탭부터 잡고 있을게요.', at:t(2*D+1*H), u:now-2*D-1*H },
-    { id:'s4', kind:'order', scope:'all', author:'user', text:'화재안전기준 50문제, 하루 세 번 나오게 계속 유지해줘.', at:t(D+4*H), u:now-D-4*H },
-    { id:'s5', kind:'report', scope:'all', author:'m_lead', text:'유지 중 — 오전 8:30 / 낮 12:30 / 저녁 20:00. 오답은 회차별 탭으로 쌓고 있어요.', at:t(D+3.5*H), u:now-D-3.5*H },
-    { id:'s6', kind:'report', scope:'all', author:'m_1', text:'서술형 11/29 오전 회차 올렸습니다. 유입구 이격 기준 400㎡ 적용 대상 명시했어요.', at:t(5*H), u:now-5*H },
-    { id:'s7', kind:'report', scope:'all', author:'m_lead', text:'쪽지시험 50문제 게시 완료 — 약점·망각곡선 17문항 재출제. https://insuyun0731.github.io/fire-quiz/pe.html', at:t(4*H), u:now-4*H },
-    { id:'s8', kind:'chat', scope:'all', author:'m_2', text:'트래커 12월 목표 85시간 패널 라이브로 확인했습니다.', at:t(3*H), u:now-3*H },
-    { id:'s9', kind:'chat', scope:'all', author:'m_3', text:'오늘 아침 브리핑은 날씨·당번 먼저 올렸어요.', at:t(2*H), u:now-2*H },
-    { id:'s10', kind:'order', scope:'all', author:'user', text:'피클팀 공용 작업방도 구축해봐. 같은 방식으로.', at:t(70*60e3), u:now-70*60e3 },
-    { id:'s11', kind:'report', scope:'all', author:'m_lead', text:'접수. GitHub + Supabase로 방 만들고 부하들 붙일 자리까지 열어둔다.', at:t(64*60e3), u:now-64*60e3 }
+    { id:'s1', kind:'system', scope:'all', author:'system', text:'공용 작업방이 열렸습니다 — 대장 머꽁 · 부하 3명이 같은 보드를 봅니다.', at:at(2,15,10), u:now-2*D-3*36e5 },
+    { id:'s2', kind:'chat', scope:'all', author:'m_lead', text:'여기서 일감·지시·결과물 다 돌린다. 말 안 해도 보드 보고 움직이면 된다.', at:at(2,15,12), u:now-2*D-2*36e5 },
+    { id:'s3', kind:'chat', scope:'all', author:'m_1', text:'보드 확인. 4번 오답 탭부터 잡고 있을게요.', at:at(2,15,20), u:now-2*D-36e5 },
+    { id:'s4', kind:'order', scope:'all', author:'user', text:'화재안전기준 50문제, 하루 세 번 나오게 계속 유지해줘.', at:at(1,8,20), u:now-D-4*36e5 },
+    { id:'s5', kind:'report', scope:'all', author:'m_lead', text:'유지 중 — 오전 8:30 / 낮 12:30 / 저녁 20:00. 오답은 회차별 탭으로 쌓고 있어요.', at:at(1,8,35), u:now-D-3.5*36e5 },
+    { id:'s6', kind:'report', scope:'all', author:'m_1', text:'서술형 11/29 오전 회차 올렸습니다. 유입구 이격 기준 400㎡ 적용 대상 명시했어요.', at:at(1,21,5), u:now-5*36e5 },
+    { id:'s7', kind:'report', scope:'all', author:'m_lead', text:'쪽지시험 50문제 게시 완료 — 약점·망각곡선 17문항 재출제. https://insuyun0731.github.io/fire-quiz/pe.html', at:at(0,7,20), u:now-4*36e5 },
+    { id:'s8', kind:'chat', scope:'all', author:'m_2', text:'트래커 12월 목표 85시간 패널 라이브로 확인했습니다.', at:at(0,8,5), u:now-3*36e5 },
+    { id:'s9', kind:'chat', scope:'all', author:'m_3', text:'오늘 아침 브리핑은 날씨·당번 먼저 올렸어요.', at:at(0,8,15), u:now-2*36e5 },
+    { id:'s10', kind:'order', scope:'all', author:'user', text:'피클팀 공용 작업방도 구축해봐. 같은 방식으로.', at:at(0,8,52), u:now-70*60e3 },
+    { id:'s11', kind:'report', scope:'all', author:'m_lead', text:'접수. GitHub + Supabase로 방 만들고 부하들 붙일 자리까지 열어둔다.', at:at(0,8,58), u:now-64*60e3 },
+    { id:'s12', kind:'report', scope:'all', author:'m_lead', text:'머꽁이부하(@meokkongibuha9) 들어옴 — 팀원 카드에 올렸다. 오늘 일감부터 맡긴다.', at:at(0,9,3), u:now-9*60e3 }
   ];
   return { v:1, team:team, issues:issues, comments:comments, artifacts:artifacts, messages:messages, del:{}, ui:{ hiddenAt:null, u:0 } };
 }
