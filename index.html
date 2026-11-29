@@ -1284,6 +1284,9 @@ document.addEventListener('click', function (e) {
     mutate(function (s) {
       s.del[iss.id] = t0;
       (s.comments || []).forEach(function (c) { if (c.issueId === iss.id) s.del[c.id] = t0; });
+      (s.messages || []).forEach(function (m) {
+        if (m.text && m.text.indexOf('일감 #' + iss.no + ' 등록') === 0) s.del[m.id] = t0;
+      });
     });
     closeSheet();
     toast('일감을 삭제했습니다');
