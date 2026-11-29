@@ -102,7 +102,12 @@
   .mate:active{transform:scale(.97)}
   .mav{width:48px;height:52px;display:block}
   .mav svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 8px rgba(70,50,140,.16))}
-  .mname{font-size:12px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;max-width:100%;text-overflow:ellipsis}
+  .mname{font-size:11.5px;font-weight:800;letter-spacing:-.2px;white-space:nowrap;overflow:hidden;max-width:100%;text-overflow:ellipsis}
+  .mhandle{
+    display:block;height:11px;line-height:11px;max-width:100%;
+    font-size:9px;font-weight:700;color:#8f7ff0;letter-spacing:-.1px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
   .mrole{font-size:9.5px;color:var(--mut2);font-weight:600;letter-spacing:.1px}
   .mcount{display:flex;align-items:center;gap:3px;font-size:10px;color:var(--mut);font-weight:600}
   .mcount i{width:4px;height:4px;border-radius:50%;background:var(--ok);display:block}
@@ -117,10 +122,14 @@
 
   /* ── summary ────────────────────────────── */
   .summary{
-    display:flex;align-items:center;gap:5px;padding:7px 12px 9px;
+    display:flex;align-items:center;gap:7px;padding:7px 12px 9px;
     font-size:11px;color:var(--mut);font-weight:600;
+  }
+  .summary .stats{
+    display:flex;align-items:center;gap:5px;flex:1;min-width:0;
     overflow-x:auto;white-space:nowrap;scrollbar-width:none;
   }
+  .summary .stats::-webkit-scrollbar{display:none}
   .summary::-webkit-scrollbar{display:none}
   .summary b{color:var(--ink2);font-weight:800}
   .summary b.t{color:#c2811a}
@@ -135,8 +144,8 @@
   .live.mid i{background:#c2811a;box-shadow:0 0 0 3px rgba(194,129,26,.12);animation:pulse 1.2s infinite}
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
   .minirefresh{
-    margin-left:auto;color:var(--accent);font-weight:800;font-size:11.5px;
-    padding:2px 4px;border-radius:6px;flex:0 0 auto;
+    margin-left:auto;color:var(--accent);font-weight:800;font-size:11px;
+    padding:2px 2px;border-radius:6px;flex:0 0 auto;
   }
   .minirefresh:hover{background:var(--accent-soft)}
 
@@ -357,7 +366,7 @@
   }
   .acard:hover{border-color:#dcd5f7}
   .aem{width:34px;height:34px;flex:0 0 34px;border-radius:10px;background:#f5f2ff;display:grid;place-items:center;font-size:16px}
-  .abody{min-width:0;flex:1}
+  .abody{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
   .atitle{font-size:12.5px;font-weight:800;color:#241f3c;letter-spacing:-.15px}
   .adesc{font-size:11px;color:#8b85a2;font-weight:600;line-height:1.5;margin-top:2px}
   .aurl{font-size:10.5px;color:#8f7ff0;font-weight:700;margin-top:4px;word-break:break-all}
@@ -368,8 +377,11 @@
   .mrow:last-of-type{border-bottom:0}
   .mrow .sav{width:30px;height:34px;flex:0 0 30px}
   .mrow .sav svg{width:100%;height:100%;display:block}
-  .mrow .fields{display:flex;gap:5px;flex:1;min-width:0}
-  .mrow .fields .field{padding:6px 8px;font-size:12px}
+  .mrow .fields{display:flex;gap:5px;flex:1;min-width:0;flex-wrap:wrap}
+  .mrow .fields .field{padding:6px 8px;font-size:12px;flex:1 1 80px}
+  .mrow .fields .field.w-name{flex:2 1 110px}
+  .mrow .fields .field.w-role{flex:1 1 56px;max-width:86px}
+  .mrow .fields .field.w-handle{flex:2 1 120px;font-size:11px;color:#6f66a8}
   .mrow .del{width:26px;height:26px;border-radius:8px;background:#fff3f1;color:#c0392b;font-size:13px;display:grid;place-items:center;flex:0 0 auto}
   .infobox{background:#faf9fe;border:1px solid #efebfa;border-radius:12px;padding:11px 12px;margin-top:8px;font-size:11.5px;line-height:1.65;color:#5b5578}
   .infobox b{color:#3a2f6e}
@@ -538,7 +550,8 @@ function blob(m, cls){
     : '<rect x="32.5" y="43" width="7" height="2.6" rx="1.3" fill="' + c.c + '" opacity=".8"/>';
   var badge = '';
   if (m && m.emoji) {
-    badge = '<text x="36" y="61.5" text-anchor="middle" font-size="11">' + m.emoji + '</text>';
+    badge = '<circle cx="36" cy="57" r="9" fill="#fff" opacity=".96"/>'
+          + '<text x="36" y="60.8" text-anchor="middle" font-size="10">' + m.emoji + '</text>';
   } else if (m && m.num) {
     badge = '<circle cx="36" cy="57" r="9" fill="#fff" opacity=".96"/>'
           + '<text x="36" y="61.2" text-anchor="middle" font-size="10.5" font-weight="800" fill="' + c.c + '">' + esc(m.num) + '</text>';
@@ -576,7 +589,7 @@ function seedState(){
   function t(ms){ return new Date(now - ms).toISOString(); }
   var team = [
     { id:'m_lead', name:'머꽁', role:'대장', emoji:'🌈', color:'purple', num:'', ord:0, u:now },
-    { id:'m_1', name:'1호기', role:'부하1', emoji:'', color:'pink', num:'1', ord:1, u:now },
+    { id:'m_1', name:'머꽁이부하', handle:'@meokkongibuha9', role:'부하1', emoji:'', color:'pink', num:'1', ord:1, u:now },
     { id:'m_2', name:'2호기', role:'부하2', emoji:'', color:'orange', num:'2', ord:2, u:now },
     { id:'m_3', name:'3호기', role:'부하3', emoji:'', color:'green', num:'3', ord:3, u:now }
   ];
@@ -744,12 +757,20 @@ function syncNow(opts){
 /* ── mutations ───────────────────────────────────────────── */
 function mutate(fn){
   fn(state);
+  prune(state);
   save();
   renderAll();
   if (openSheetKind) renderSheet();
   schedulePush();
 }
 function memberById(id){ return (state.team || []).filter(function (m) { return m.id === id; })[0] || null; }
+function prune(s){
+  ['team','issues','comments','artifacts','messages'].forEach(function (k) {
+    s[k] = (s[k] || []).filter(function (r) {
+      return !(s.del && s.del[r.id] && s.del[r.id] >= (r.u || 0));
+    });
+  });
+}
 function nameOf(id){
   if (id === 'user') return '윤인수';
   var m = memberById(id);
@@ -779,9 +800,10 @@ function renderTeam(){
     var doing = act.filter(function (i) { return i.status === 'doing'; }).length;
     var st = doing ? 'busy' : (act.length ? 'wait' : 'idle');
     var label = doing ? '작업중' : (act.length ? '대기' : '여유');
-    return '<button class="mate" role="listitem" data-mate="' + esc(m.id) + '" title="' + esc(m.name + ' · ' + (m.role || '')) + '">'
+    return '<button class="mate" role="listitem" data-mate="' + esc(m.id) + '" title="' + esc(m.name + (m.handle ? ' ' + m.handle : '') + ' · ' + (m.role || '')) + '">'
       + '<span class="mav">' + blob(m) + '</span>'
       + '<span class="mname">' + esc(m.name) + '</span>'
+      + '<span class="mhandle">' + esc(m.handle || '') + '</span>'
       + '<span class="mrole">' + esc(m.role || '') + '</span>'
       + '<span class="mcount"><i class="' + st + '"></i>일감 ' + act.length + '</span>'
       + '<span class="pill ' + st + '">' + label + '</span>'
@@ -794,13 +816,15 @@ function renderSummary(){
   var liveCls = conn === 'live' ? '' : (conn === 'off' ? ' off' : ' mid');
   var liveTxt = conn === 'live' ? '실시간' : (conn === 'off' ? '오프라인' : '연결 중');
   $('#summary').innerHTML =
-      '<span class="live' + liveCls + '"><i></i>' + liveTxt + '</span>'
+      '<span class="stats">'
+    + '<span class="live' + liveCls + '"><i></i>' + liveTxt + '</span>'
     + '<span class="sep">·</span><span>이슈 <b>' + (state.issues || []).length + '</b></span>'
     + '<span class="sep">·</span><span>todo <b class="t">' + c.todo + '</b></span>'
     + '<span class="sep">·</span><span>doing <b class="g">' + c.doing + '</b></span>'
     + '<span class="sep">·</span><span>done <b class="d">' + c.done + '</b></span>'
     + '<span class="sep">·</span><span>댓글 <b>' + (state.comments || []).length + '</b></span>'
     + '<span class="sep">·</span><span>결과물 <b>' + (state.artifacts || []).length + '</b></span>'
+    + '</span>'
     + '<button class="minirefresh" id="sumRefresh">새로고침</button>';
   var bn = $('#boardN');
   if (bn) { bn.hidden = true; }
@@ -1032,8 +1056,9 @@ function settingsHtml(){
   (state.team || []).forEach(function (m) {
     h += '<div class="mrow" data-mrow="' + esc(m.id) + '">'
       + '<span class="sav">' + blob(m) + '</span>'
-      + '<span class="fields"><input class="field" data-f="name" value="' + esc(m.name) + '" aria-label="이름">'
-      + '<input class="field" data-f="role" value="' + esc(m.role || '') + '" aria-label="직책" style="max-width:88px"></span>'
+      + '<span class="fields"><input class="field w-name" data-f="name" value="' + esc(m.name) + '" aria-label="이름">'
+      + '<input class="field w-role" data-f="role" value="' + esc(m.role || '') + '" aria-label="직책">'
+      + '<input class="field w-handle" data-f="handle" value="' + esc(m.handle || '') + '" placeholder="@아이디" aria-label="피클 아이디"></span>'
       + ((state.team || []).length > 1 ? '<button class="del" data-del="' + esc(m.id) + '" title="삭제">✕</button>' : '')
       + '</div>';
   });
@@ -1063,7 +1088,7 @@ function mateHtml(id){
   var h = '<div style="display:flex;align-items:center;gap:10px;margin-bottom:10px">'
     + '<span style="width:46px;height:50px;display:block">' + blob(m) + '</span>'
     + '<div><div style="font-size:15px;font-weight:800">' + esc(m.name) + '</div>'
-    + '<div style="font-size:11px;color:#918ba6;font-weight:700">' + esc(m.role || '') + ' · 일감 ' + mine.filter(function (i) { return i.status !== 'done'; }).length + '건 진행</div></div>'
+    + '<div style="font-size:11px;color:#918ba6;font-weight:700">' + esc(m.role || '') + (m.handle ? ' · ' + esc(m.handle) : '') + ' · 일감 ' + mine.filter(function (i) { return i.status !== 'done'; }).length + '건 진행</div></div>'
     + '</div>'
     + '<button class="btn primary" id="orderMate" data-mate="' + esc(m.id) + '">이 팀원에게 지시</button>'
     + '<div class="sect">맡은 일감</div>';
@@ -1291,7 +1316,7 @@ document.addEventListener('click', function (e) {
     var color = COLOR_KEYS[num % COLOR_KEYS.length];
     var now4 = Date.now();
     mutate(function (s) {
-      s.team.push({ id: uid('m'), name: num + '호기', role: '부하' + num, emoji:'', color: color, num: String(num), ord: num, u: now4 });
+      s.team.push({ id: uid('m'), name: num + '호기', handle:'', role: '부하' + num, emoji:'', color: color, num: String(num), ord: num, u: now4 });
     });
     toast('팀원 추가 — 이름을 고쳐 주세요');
     return;
@@ -1340,7 +1365,7 @@ document.addEventListener('change', function (e) {
   if (!row) return;
   var id = row.getAttribute('data-mrow');
   var val = inp.value.trim();
-  if (!val) return;
+  if (!val && f !== 'handle') return;
   mutate(function (s) {
     (s.team || []).forEach(function (m) {
       if (m.id === id) { m[f] = val; m.u = Date.now(); }
